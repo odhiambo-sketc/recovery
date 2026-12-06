@@ -1,829 +1,1339 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Client Recovery Engine — Recover Dormant Clients Into Advisory Retainers</title>
-    <meta name="description" content="A done-for-you system that reactivates dormant accounting clients into year-round advisory retainers. $3,500 setup, $2,500 founding-client rate.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap">
-    <style>
-        :root {
-            --bg: #0E0E0E;
-            --text: #E0E0E0;
-            --muted: #B0B0B0;
-            --dim: #888;
-            --line: #333;
-            --accent: #0F4C5C;
-            --accent-hover: #0B3A47;
-            --accent-soft: #7FB3C0;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WhatsApp &amp; Website Setup for Jiji Sellers in Kenya | The Lead Filter System</title>
+  <meta
+    name="description"
+    content="Done-for-you WhatsApp Business setup, mobile-first .co.ke credibility website, and M-Pesa payment safety checklist for Kenyan Jiji and WhatsApp sellers. Live in 7 days. First 5 clients see a free preview before paying."
+  />
+  <!-- Open Graph & Share Card Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The Lead Filter System" />
+  <meta property="og:title" content="WhatsApp &amp; Website Setup for Jiji Sellers in Kenya | The Lead Filter System" />
+  <meta
+    property="og:description"
+    content="Fewer 'is this available?' messages. More serious buyers who trust you before they write. Live in 7 days — see a free preview before paying anything."
+  />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="WhatsApp &amp; Website Setup for Jiji Sellers in Kenya | The Lead Filter System" />
+  <meta
+    name="twitter:description"
+    content="Done-for-you WhatsApp and .co.ke credibility setup for Kenyan sellers. First 5 clients see a free preview before paying."
+  />
+  <!-- Inline SVG Favicon ("LF" Mark) -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23241728'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fbf8f3' font-family='Georgia,serif' font-weight='bold' font-size='28'%3ELF%3C/text%3E%3C/svg%3E"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Trimmed Editorial Display Serif + Clean Humanist Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,800;1,9..144,600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Compact Local ProfessionalService Structured Data -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "The Lead Filter System — Odhiambo Isaya",
+      "founder": {
+        "@type": "Person",
+        "name": "Odhiambo Isaya",
+        "jobTitle": "Campaign Architect"
+      },
+      "email": "hello@campaignarchitect.qzz.io",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Jamia Mall, 3rd Floor, Ngong Rd",
+        "addressLocality": "Nairobi",
+        "addressCountry": "KE"
+      },
+      "areaServed": "Kenya",
+      "priceRange": "KES 25,000 - KES 35,000"
+    }
+  </script>
+  <style>
+    :root {
+      --bg-cream: #fbf8f3;
+      --ink-plum: #241728;
+      --ink-body: #3d3142;
+      --ink-muted: #786d7c;
+      --pastel-peach: #f5dfd0;
+      --pastel-lavender: #e8dff3;
+      --pastel-sage: #dcebe2;
+      --pastel-butter: #f8ecd0;
+      --surface-card: #ffffff;
+      --border-soft: #eae3d8;
+    }
 
-        * { box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
+    html, body {
+      background-color: var(--bg-cream);
+      color: var(--ink-body);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
 
-        body {
-            background-color: var(--bg);
-            color: var(--text);
-            font-family: 'Montserrat', sans-serif;
-            margin: 0;
-            padding: 0;
-            line-height: 1.7;
-            -webkit-font-smoothing: antialiased;
-            overflow-x: hidden;
-        }
+    .font-serif-display {
+      font-family: 'Fraunces', Georgia, serif;
+      letter-spacing: -0.025em;
+    }
 
-        .progress-bar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            height: 3px;
-            width: 0%;
-            background: linear-gradient(90deg, var(--accent), var(--accent-soft));
-            z-index: 100;
-            transition: width 0.08s linear;
-        }
+    .font-sans-clean {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
 
-        .container {
-            max-width: 760px;
-            margin: 0 auto;
-            padding: 4rem 2rem;
-        }
+    /* Subtle Top Reading Progress */
+    #reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #241728 0%, #6d4c7d 60%, #2b6e4e 100%);
+      z-index: 100;
+      transition: width 0.1s ease-out;
+    }
 
-        h1 {
-            font-size: 2.4rem;
-            line-height: 1.25;
-            color: #fff;
-            margin-bottom: 1rem;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-            background: linear-gradient(120deg, #ffffff 0%, #ffffff 60%, var(--accent-soft) 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+    /* Organic Soft Pastel Blob Shapes */
+    .organic-blob {
+      border-radius: 56% 44% 62% 38% / 44% 58% 42% 56%;
+    }
+    .organic-blob-alt {
+      border-radius: 42% 58% 39% 61% / 54% 42% 58% 46%;
+    }
 
-        h2 {
-            font-size: 1.75rem;
-            color: #fff;
-            margin-top: 3.5rem;
-            margin-bottom: 1.25rem;
-            font-weight: 600;
-            padding-bottom: 0.5rem;
-            position: relative;
-        }
+    /* Soft Elevated Phone Frame */
+    .phone-frame {
+      background: #ffffff;
+      border: 8px solid #241728;
+      border-radius: 36px;
+      box-shadow: 0 24px 48px -12px rgba(36, 23, 40, 0.14), 0 4px 12px rgba(36, 23, 40, 0.05);
+      overflow: hidden;
+    }
 
-        h2::after {
-            content: "";
-            display: block;
-            position: absolute;
-            left: 0;
-            bottom: 0;
-            height: 1px;
-            width: 100%;
-            background-color: var(--line);
-            transform-origin: left;
-            transform: scaleX(0);
-            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-        }
+    /* Clean Editorial Card */
+    .editorial-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      box-shadow: 0 8px 24px -6px rgba(36, 23, 40, 0.04);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
 
-        h2.visible::after { transform: scaleX(1); }
+    .editorial-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px -8px rgba(36, 23, 40, 0.08);
+    }
 
-        h3 {
-            font-size: 1.35rem;
-            color: #fff;
-            margin-top: 2.5rem;
-            margin-bottom: 0.5rem;
-            font-weight: 600;
-        }
+    /* Founder Letter Paper Card */
+    .letter-paper-card {
+      background: #fcfaf6;
+      border: 1px solid #e6dec8;
+      border-radius: 24px;
+      box-shadow: 0 18px 40px -12px rgba(36, 23, 40, 0.07);
+    }
 
-        p {
-            margin: 0 0 1.15rem 0;
-            font-size: 1.1rem;
-        }
+    /* Pill Badges */
+    .soft-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
 
-        .subhead {
-            font-size: 1.15rem;
-            color: var(--muted);
-            margin-bottom: 2rem;
-            font-style: italic;
-        }
+    /* Primary Button */
+    .btn-plum {
+      background-color: #241728;
+      color: #fbf8f3;
+      border-radius: 14px;
+      font-weight: 600;
+      transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: 0 8px 18px -4px rgba(36, 23, 40, 0.22);
+    }
+    .btn-plum:hover {
+      background-color: #36233c;
+      transform: translateY(-1px);
+      box-shadow: 0 12px 22px -4px rgba(36, 23, 40, 0.28);
+    }
+    .btn-plum:active {
+      transform: translateY(1px);
+    }
 
-        strong { color: #fff; }
-        em { color: #C8C8C8; }
-        a { color: var(--accent-soft); }
+    /* Secondary Soft Button */
+    .btn-outline-soft {
+      background-color: #ffffff;
+      color: #241728;
+      border: 1.5px solid #dfd6c9;
+      border-radius: 14px;
+      font-weight: 600;
+      transition: all 0.18s ease;
+    }
+    .btn-outline-soft:hover {
+      background-color: #f5efe6;
+      border-color: #c8bcab;
+    }
 
-        hr {
-            border: none;
-            border-top: 1px solid #222;
-            margin: 3rem 0;
-        }
+    /* Safe Reveal Animation (Always visible by default; animates only when JS enables it) */
+    .reveal-block {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .js-reveal-ready .reveal-block {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    .js-reveal-ready .reveal-block.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .js-reveal-ready .reveal-block {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
 
-        ul, ol {
-            margin: 0 0 1.5rem 0;
-            padding-left: 1.5rem;
-        }
-
-        li {
-            margin-bottom: 0.85rem;
-            font-size: 1.05rem;
-        }
-
-        li strong { color: #fff; }
-
-        .objection {
-            font-size: 1.15rem;
-            font-weight: 600;
-            color: #fff;
-            margin-top: 2rem;
-            margin-bottom: 0.75rem;
-        }
-
-        .lead-in {
-            font-size: 1rem;
-            color: var(--muted);
-            font-style: italic;
-            margin: 2.5rem 0 1rem;
-        }
-
-        .flow {
-            font-size: 1.1rem;
-            color: var(--accent-soft);
-            font-weight: 600;
-            letter-spacing: 0.3px;
-            margin: 1.5rem 0 2.5rem;
-            padding: 1rem 1.25rem;
-            border-left: 3px solid var(--accent);
-            background: rgba(15, 76, 92, 0.08);
-            border-radius: 4px;
-        }
-
-        blockquote {
-            border-left: 3px solid var(--accent);
-            margin: 2rem 0;
-            padding: 0.5rem 0 0.5rem 1.5rem;
-            color: #C8C8C8;
-            font-style: italic;
-            font-size: 1.05rem;
-        }
-
-        blockquote p { margin-bottom: 0.75rem; }
-        blockquote p:last-child { margin-bottom: 0; }
-
-        .beat {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #fff;
-            margin: 2.5rem 0 1.5rem;
-            letter-spacing: -0.3px;
-        }
-
-        .cta-wrap {
-            text-align: center;
-            margin: 3.5rem 0;
-        }
-
-        a.cta-button {
-            display: inline-block;
-            background-color: var(--accent);
-            color: #fff;
-            padding: 1.25rem 2.5rem;
-            text-decoration: none;
-            font-weight: 700;
-            border-radius: 6px;
-            font-size: 1.15rem;
-            letter-spacing: 0.3px;
-            position: relative;
-            transition: background-color 0.3s, transform 0.2s;
-            animation: ctaPulse 3s ease-in-out infinite;
-        }
-
-        a.cta-button:hover {
-            background-color: var(--accent-hover);
-            transform: translateY(-2px);
-            animation-play-state: paused;
-        }
-
-        @keyframes ctaPulse {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(15, 76, 92, 0.55); }
-            50%      { box-shadow: 0 0 0 14px rgba(15, 76, 92, 0); }
-        }
-
-        .cta-sub {
-            display: block;
-            margin-top: 1rem;
-            font-size: 0.9rem;
-            color: var(--dim);
-        }
-
-        .footer {
-            text-align: center;
-            margin-top: 4rem;
-            padding-top: 2rem;
-            border-top: 1px solid #222;
-            color: var(--dim);
-            font-size: 0.9rem;
-        }
-
-        .footer a {
-            color: var(--dim);
-            text-decoration: none;
-            overflow-wrap: anywhere;
-        }
-
-        .reveal {
-            opacity: 0;
-            transform: translateY(26px);
-            transition:
-                opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-            will-change: opacity, transform;
-        }
-
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .reveal-left {
-            opacity: 0;
-            transform: translateX(-24px);
-            transition:
-                opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .reveal-left.visible {
-            opacity: 1;
-            transform: translateX(0);
-        }
-
-        .hero-load {
-            animation: heroIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
-        }
-
-        .hero-load.delay-1 { animation-delay: 0.15s; }
-        .hero-load.delay-2 { animation-delay: 0.35s; }
-        .hero-load.delay-3 { animation-delay: 0.55s; }
-        .hero-load.delay-4 { animation-delay: 0.7s; }
-
-        @keyframes heroIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to   { opacity: 1; transform: translateY(0); }
-        }
-
-        .stagger li { opacity: 0; transform: translateY(14px); transition: opacity 0.5s ease, transform 0.5s ease; }
-        .stagger.visible li:nth-child(1) { opacity: 1; transform: none; transition-delay: 0.05s; }
-        .stagger.visible li:nth-child(2) { opacity: 1; transform: none; transition-delay: 0.13s; }
-        .stagger.visible li:nth-child(3) { opacity: 1; transform: none; transition-delay: 0.21s; }
-        .stagger.visible li:nth-child(4) { opacity: 1; transform: none; transition-delay: 0.29s; }
-        .stagger.visible li:nth-child(5) { opacity: 1; transform: none; transition-delay: 0.37s; }
-        .stagger.visible li:nth-child(6) { opacity: 1; transform: none; transition-delay: 0.45s; }
-        .stagger.visible li:nth-child(7) { opacity: 1; transform: none; transition-delay: 0.53s; }
-
-        @media (max-width: 600px) {
-            .container { padding: 2.5rem 1.4rem; }
-            h1 { font-size: 1.85rem; }
-            h2 { font-size: 1.4rem; }
-            h3 { font-size: 1.15rem; }
-            p, li { font-size: 1.02rem; }
-            .beat { font-size: 1.3rem; }
-            .flow { font-size: 1rem; padding: 0.85rem 1rem; }
-            a.cta-button { padding: 1.1rem 1.6rem; font-size: 1.05rem; }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.001ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.001ms !important;
-                scroll-behavior: auto !important;
-            }
-            .reveal, .reveal-left, .hero-load, .stagger li {
-                opacity: 1 !important;
-                transform: none !important;
-            }
-            h2::after { transform: scaleX(1) !important; }
-        }
-    </style>
+    /* Custom Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #e9e2d6;
+      height: 6px;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #241728;
+      cursor: pointer;
+      border: 3px solid #fbf8f3;
+      box-shadow: 0 2px 6px rgba(36, 23, 40, 0.25);
+    }
+  </style>
 </head>
-<body>
-
-    <div class="progress-bar" id="progressBar"></div>
-
-    <div class="container">
-
-        <h1 class="hero-load">A Quiet Way To Turn The Clients You Already Have Into Year-Round Advisory Work — Without Selling, And Without A Single Email You Haven't Approved</h1>
-
-        <p class="subhead hero-load delay-1">I build it in 30 days. You approve every word. Clients who respond book a review call with you.</p>
-
-        <hr class="hero-load delay-2">
-
-        <p class="hero-load delay-3">It's called <strong>The Client Recovery Engine</strong>.</p>
-
-        <p class="hero-load delay-4">A done-for-you system for small accounting firms.</p>
-
-        <p class="reveal">It starts from one observation.</p>
-
-        <p class="reveal">Your existing clients are your best source of advisory work.</p>
-
-        <p class="reveal">And most of them don't hear from you between filing deadlines.</p>
-
-        <p class="reveal">You didn't study for years, pass grueling accounting exams, and start your own practice to become a cold-calling salesperson.</p>
-
-        <p class="reveal">You started because you love solving complex financial puzzles.</p>
-
-        <p class="reveal">You wanted to give business owners real peace of mind.</p>
-
-        <p class="reveal">Build a respected local practice.</p>
-
-        <p class="reveal">Have the freedom of being your own boss — no corporate bureaucracy, no senior partners to answer to, no 80-hour weeks in the off-season.</p>
-
-        <p class="reveal">And you built something real.</p>
-
-        <p class="reveal">A roster of 80… 150… 300 business clients who rely on your numbers.</p>
-
-        <p class="reveal">You handle their annual compliance. File their business tax returns. Keep the tax authorities off their backs.</p>
-
-        <p class="reveal">You turn your expertise into a living.</p>
-
-        <p class="beat reveal">Then comes May.</p>
-
-        <p class="reveal">Tax season ends.</p>
-
-        <p class="reveal">The cash-flow spike flattens.</p>
-
-        <p class="reveal">The momentum stops. The office goes quiet.</p>
-
-        <p class="reveal">Apart from the occasional payroll question or ad-hoc bookkeeping call, dozens of client files sit untouched until next year's filing deadline.</p>
-
-        <p class="reveal">And you start doing the late-night math.</p>
-
-        <p class="reveal">Payroll for four staff. Software subscriptions that keep going up. The lease. Your own draw.</p>
-
-        <p class="reveal">Here's what nobody tells you when you run a small firm.</p>
-
-        <p class="reveal"><strong>Relying only on annual compliance filings is a trap.</strong></p>
-
-        <p class="reveal">One lost key account.</p>
-
-        <p class="reveal">One resignation.</p>
-
-        <p class="reveal">One slow summer.</p>
-
-        <p class="reveal">And the floor under your cash flow starts to crack.</p>
-
-        <p class="reveal">You've probably felt this for months.</p>
-
-        <p class="reveal">You know there's revenue sitting in your own client list.</p>
-
-        <p class="reveal">You know a good share of your compliance clients should be paying you for quarterly tax planning, cash-flow forecasting, or fractional CFO work.</p>
-
-        <p class="reveal">But every time you looked at "growth strategies" or "marketing agencies for accountants," you walked away disgusted.</p>
-
-        <p class="reveal">Cheesy social templates.</p>
-
-        <p class="reveal">Aggressive cold outreach.</p>
-
-        <p class="reveal">CRM software with a 12-week setup that felt like a second job.</p>
-
-        <p class="reveal">Worse, all of it felt like a threat to the most valuable thing your practice owns.</p>
-
-        <p class="reveal"><strong>Your reputation and your clients' trust.</strong></p>
-
-        <p class="reveal">So you set it aside and went back to work.</p>
-
-        <p class="reveal"><strong>But what if you could turn quiet compliance clients into advisory retainers, using the client list you already have — without a sales call, without a new piece of software to learn, and without sending anything you haven't read and approved?</strong></p>
-
-        <hr class="reveal">
-
-        <p class="objection reveal">"We get all our business from referrals."</p>
-
-        <p class="reveal">Most good practices do.</p>
-
-        <p class="reveal">And I'm not asking you to change that.</p>
-
-        <p class="reveal">Referrals bring you new compliance clients.</p>
-
-        <p class="reveal">They do nothing for the clients you already have.</p>
-
-        <p class="reveal">People who trust you. Who don't hear from you between filing deadlines. Who may be paying someone else for cash-flow help you could give them.</p>
-
-        <p class="reveal">The Engine doesn't look for strangers.</p>
-
-        <p class="reveal">It starts conversations with people who already know your name.</p>
-
-        <hr class="reveal">
-
-        <h2 class="reveal">Why Good Practices Go Quiet Between Filing Deadlines</h2>
-
-        <p class="reveal">During tax season you and your staff run at capacity.</p>
-
-        <p class="reveal">You don't have the bandwidth to pitch extra services — even when you spot an obvious planning opportunity for a client.</p>
-
-        <p class="reveal">When it ends, you're exhausted.</p>
-
-        <p class="reveal">The last thing you want is to call a client you haven't spoken to in six months and try to upsell them.</p>
-
-        <p class="reveal">It feels awkward.</p>
-
-        <p class="reveal">It feels needy.</p>
-
-        <p class="reveal">It feels like selling — and you'd rather lose the revenue than look desperate.</p>
-
-        <p class="reveal">So the relationship stays transactional.</p>
-
-        <p class="reveal">The client sees you as an annual expense the law requires, not a year-round advisor.</p>
-
-        <p class="reveal">They hand cash-flow problems to software or a generic consultant when you could have solved them in two hours.</p>
-
-        <p class="reveal">Some drift away, assuming you're too busy for anything beyond the return.</p>
-
-        <p class="reveal">Your clients don't lack the need.</p>
-
-        <p class="reveal">Your firm lacks the quiet infrastructure to stay in touch between deadlines without pulling you away from client work.</p>
-
-        <p class="reveal"><strong>That's what I build.</strong></p>
-
-        <hr class="reveal">
-
-        <h2 class="reveal">I'm Not a CPA. I'm a Systems Architect.</h2>
-
-        <p class="reveal">My background isn't in auditing or tax law.</p>
-
-        <p class="reveal">I come from complex systems engineering.</p>
-
-        <p class="reveal">A few years ago, after a severe head injury upended my previous trajectory, my brain was locked into survival mode.</p>
-
-        <p class="reveal">I couldn't handle chaos, noise, or high-pressure corporate games.</p>
-
-        <p class="reveal">To survive, I built a hyper-focused personal discipline around order, structure, and silent infrastructure.</p>
-
-        <p class="reveal">I learned to build backend architectures that run smoothly in the background without needing constant human intervention.</p>
-
-        <p class="reveal">I've spent the last six years building direct-response systems for my own businesses and for early-stage founders.</p>
-
-        <p class="reveal">Sales letters, funnels, and outreach engines.</p>
-
-        <p class="reveal">The Client Recovery Engine is the same architecture, applied to accounting firms.</p>
-
-        <p class="reveal">When I started looking into professional service firms, I recognized a pattern among independent accountants.</p>
-
-        <p class="reveal">They were master practitioners whose practice operations were fully exposed to seasonal swings.</p>
-
-        <p class="reveal">They didn't lack skill or satisfied clients.</p>
-
-        <p class="reveal">Traditional marketing felt like a betrayal of their craft.</p>
-
-        <p class="reveal">And manual follow-up was impossible on their workload.</p>
-
-        <p class="reveal">I realized accountants didn't need marketing advice or sales coaching.</p>
-
-        <p class="reveal">They needed a quiet, automated pipeline installed inside the practice — one that reaches out to existing clients with helpful, professional communication that opens the door to higher-value work.</p>
-
-        <p class="reveal">That's why I built <strong>The Client Recovery Engine</strong>.</p>
-
-        <hr class="reveal">
-
-        <h2 class="reveal">What Is The Client Recovery Engine?</h2>
-
-        <p class="reveal">A done-for-you client reactivation system, installed on top of the way your firm already works.</p>
-
-        <p class="reveal">Not a CRM your staff has to learn.</p>
-
-        <p class="reveal">Not a marketing course or a pile of PDFs for your practice manager.</p>
-
-        <p class="reveal">Not a social media agency posting generic quotes on LinkedIn.</p>
-
-        <p class="reveal"><strong>I build it. You have the conversations.</strong></p>
-
-        <p class="flow reveal">Client-list audit → Check-ins in your voice → Booked review calls</p>
-
-        <h3 class="reveal">1. The Client-List Audit</h3>
-
-        <p class="reveal">I go through the client export you send me and sort your clients into two lists.</p>
-
-        <ul class="stagger reveal">
-            <li><strong>Compliance-only clients.</strong> Current clients who file with you once a year and buy nothing else. This is the main list.</li>
-            <li><strong>Lapsed clients.</strong> No filing with you in the past 12–36 months. A smaller second list, with a different message.</li>
-        </ul>
-
-        <p class="reveal">I work from what's in your export.</p>
-
-        <p class="reveal">Last filing date. Services bought. Fees billed. Entity type. Years with you.</p>
-
-        <p class="reveal">From that I flag the clients most likely to be a fit for planning or advisory work.</p>
-
-        <p class="reveal">I can't see inside a client's business, so you make the final call on who's on the list.</p>
-
-        <ul class="stagger reveal">
-            <li><strong>I do:</strong> the sorting, list cleanup, and opportunity flags.</li>
-            <li><strong>You do:</strong> send a secure export of your client list, and review the final list before anything goes out.</li>
-        </ul>
-
-        <h3 class="reveal">2. Check-Ins in Your Voice</h3>
-
-        <p class="reveal">I write five short email sequences in your voice, sent from your address.</p>
-
-        <p class="reveal">They read like a note from a thoughtful advisor, not a marketing broadcast.</p>
-
-        <p class="reveal">A fiscal checkpoint. A tax-law change that matters to that client. A simple "has anything changed?" check.</p>
-
-        <ul class="stagger reveal">
-            <li><strong>I do:</strong> write every word and set up the sending.</li>
-            <li><strong>You do:</strong> approve the copy in one 20-minute call. Nothing goes out until you say so.</li>
-        </ul>
-
-        <p class="lead-in reveal">Before Step 3, two questions every careful partner asks.</p>
-
-        <p class="objection reveal">"Won't this annoy my clients?"</p>
-
-        <p class="reveal">Nothing goes out that you haven't read and approved.</p>
-
-        <p class="reveal">Every note comes from your address, in your voice.</p>
-
-        <p class="reveal">Here's the kind of note I mean.</p>
-
-        <blockquote class="reveal-left">
-            <p>Hi [Name],</p>
-            <p>Your return went in back in [month], and I realized we haven't spoken since. Before year-end is a good time to check whether anything about your numbers has changed and whether there's a tax-planning step worth taking now. If it's useful, I've set aside time on [dates]: [link]</p>
-            <p>[Your name]</p>
-        </blockquote>
-
-        <p class="reveal">Replies go straight to your inbox.</p>
-
-        <p class="reveal">Anyone who asks to stop is removed immediately.</p>
-
-        <p class="objection reveal">"What happens to my client data?"</p>
-
-        <p class="reveal">The export is stored on an encrypted drive, used only to build your lists and sequences, and deleted within 30 days of launch or on your request, whichever comes first.</p>
-
-        <p class="reveal">I sign a confidentiality agreement before you send anything.</p>
-
-        <p class="reveal">You remain the data controller.</p>
-
-        <p class="reveal">I process the export only on your instruction.</p>
-
-        <p class="reveal">You decide what your own confidentiality and consent obligations allow, and you approve every message before it goes out.</p>
-
-        <p class="reveal">I'm not a CPA or a lawyer, so I don't claim to make anything "compliant" on your behalf.</p>
-
-        <h3 class="reveal">3. Booked Conversations</h3>
-
-        <p class="reveal">Replies land in your inbox.</p>
-
-        <p class="reveal">Clients who want to talk click a link to a booking page for an annual review call, tied to your calendar.</p>
-
-        <p class="reveal">I set up the page and the tracking, so you can see who opened, who replied, and who booked.</p>
-
-        <ul class="stagger reveal">
-            <li><strong>I do:</strong> build the booking page, connect your calendar, and set up the tracking report.</li>
-            <li><strong>You do:</strong> take the calls. If it fits, offer one of the three advisory packages and collect the monthly fee.</li>
-        </ul>
-
-        <p class="lead-in reveal">Two more objections you're probably already raising.</p>
-
-        <p class="objection reveal">"We don't have time to review copy or learn a new tool."</p>
-
-        <p class="reveal">Before launch, I need three things from you.</p>
-
-        <p class="reveal">The client-list export.</p>
-
-        <p class="reveal">A 20-minute onboarding call.</p>
-
-        <p class="reveal">A 20-minute call to approve the copy — plus the time it takes you to read it.</p>
-
-        <p class="reveal">After launch, your time goes to the review calls clients book.</p>
-
-        <p class="reveal">The sequences run from the email platform you already use, so there's no new tool to learn.</p>
-
-        <p class="objection reveal">"We tried a CRM and nobody used it."</p>
-
-        <p class="reveal">That usually happens because a CRM asks busy people to log data every day.</p>
-
-        <p class="reveal">This asks nobody to log anything.</p>
-
-        <p class="reveal">It runs from one export.</p>
-
-        <p class="reveal">Replies land in your inbox and bookings land in your calendar.</p>
-
-        <hr class="reveal">
-
-        <h2 class="reveal">What I Can Show You, and What I Can't</h2>
-
-        <p class="objection reveal">"How do I know this will actually produce clients?"</p>
-
-        <p class="reveal">You don't, and nobody honest can promise it.</p>
-
-        <p class="reveal">Here's what I can say.</p>
-
-        <p class="reveal">I don't have a case study of my own yet.</p>
-
-        <p class="reveal">That's why the first two firms get a founding-client rate.</p>
-
-        <p class="reveal">The closest evidence I've found is a case study published by The Bottom Line Company about Nguyen &amp; Company, CPA.</p>
-
-        <p class="reveal">They moved from ad-hoc follow-up to a systematic process.</p>
-
-        <p class="reveal">Their signed-engagement rate rose from <strong>20% to 84%</strong> — contributing to <strong>$250,000</strong> in new annual recurring revenue over six months.</p>
-
-        <p class="reveal">You can read it here: <a href="https://thebottomline.company/case-studies/nguyen-and-company-cpa" target="_blank" rel="noopener">thebottomline.company/case-studies/nguyen-and-company-cpa</a></p>
-
-        <p class="reveal">Two caveats, and they matter.</p>
-
-        <p class="reveal">First, the figures are vendor-reported.</p>
-
-        <p class="reveal">The Bottom Line Company published them, not an independent auditor.</p>
-
-        <p class="reveal">Second, that firm was following up on inbound prospects generated by paid ads, not reactivating dormant clients.</p>
-
-        <p class="reveal">Different population, same principle.</p>
-
-        <p class="reveal">I'm showing it because it supports the principle.</p>
-
-        <p class="reveal"><strong>Consistent, systematic follow-up recovers work that would otherwise go quiet.</strong></p>
-
-        <p class="reveal">I'm not showing it so you'll expect those numbers.</p>
-
-        <p class="reveal">What I will do is track your results and give you the real numbers, good or bad.</p>
-
-        <p class="reveal">Booked calls are the first number to watch.</p>
-
-        <p class="reveal">Signed retainers depend on the conversation you have with your client — which is the part you're already good at.</p>
-
-        <hr class="reveal">
-
-        <h2 class="reveal">What's Included</h2>
-
-        <ol class="stagger reveal">
-            <li><strong>A client-list audit:</strong> who's compliance-only, who's lapsed, who looks ready for more.</li>
-            <li><strong>Five short email sequences in your voice</strong>, which you approve before anything is sent.</li>
-            <li><strong>Connection to the tools you already use:</strong> your email platform for sending, and your practice software or a spreadsheet for the client list.</li>
-            <li><strong>A booking page</strong> for annual review calls, tied to your calendar.</li>
-            <li><strong>Three advisory packages</strong>, scoped and priced, so you aren't guessing when a client says yes.</li>
-            <li><strong>A tracking report:</strong> who opened, who replied, who booked.</li>
-            <li><strong>A 30-day build:</strong> week 1, client-list audit. Week 2, copy and your approval call. Week 3, build and test. Week 4, launch. Then the 60-day window in the guarantee below.</li>
-        </ol>
-
-        <hr class="reveal">
-
-        <h2 class="reveal">What It Costs</h2>
-
-        <p class="reveal">The setup fee is <strong>$3,500</strong>.</p>
-
-        <p class="reveal">It's a one-time fee, and I don't charge monthly after that.</p>
-
-        <p class="reveal">It covers everything in the list above.</p>
-
-        <p class="reveal">It doesn't cover your email platform subscription, if you don't already have one.</p>
-
-        <p class="reveal">The first two firms I accept pay a founding-client rate of <strong>$2,500</strong>, in exchange for an honest testimonial — whatever the results are.</p>
-
-        <p class="reveal">Those two slots are part of my five monthly slots, not on top of them.</p>
-
-        <p class="reveal">A rough way to weigh it.</p>
-
-        <p class="reveal">If an advisory retainer is $400 a month (an illustration, not a promise), one retained client is $4,800 a year.</p>
-
-        <p class="reveal">Two would cover the $3,500 fee in under five months.</p>
-
-        <p class="reveal">Your pricing and results will differ, so run your own numbers before you apply.</p>
-
-        <div class="cta-wrap reveal">
-            <a href="https://tally.so/r/7XqZM6" class="cta-button" target="_blank" rel="noopener">Apply For Your Practice Audit</a>
-            <span class="cta-sub">2-minute application. No call required to apply.</span>
-        </div>
-
-        <hr class="reveal">
-
-        <h2 class="reveal">What I'll Guarantee</h2>
-
-        <p class="reveal">I can't promise you'll sign retainers.</p>
-
-        <p class="reveal">That depends on your conversations with your clients.</p>
-
-        <p class="reveal">I can promise what I control.</p>
-
-        <p class="reveal"><strong>The build goes live within 30 business days of your onboarding call, or you get a full refund.</strong></p>
-
-        <p class="reveal">The condition: you send the client-list export and approve the copy within 7 business days of the call.</p>
-
-        <p class="reveal">If you send those on time and I miss the build deadline, you don't pay.</p>
-
-        <p class="reveal"><strong>If fewer than 3 clients have booked a review call within 60 days of launch, I'll rebuild the sequences at no charge — and keep rebuilding them until they do.</strong></p>
-
-        <p class="reveal">That's the whole guarantee.</p>
-
-        <p class="reveal">No fine print. No "subject to."</p>
-
-        <p class="reveal">Two commitments I can keep, stated plainly.</p>
-
-        <hr class="reveal">
-
-        <h2 class="reveal">Two Paths for Your Practice</h2>
-
-        <p class="reveal">Looking toward the next few quarters, your practice has two clear choices.</p>
-
-        <h3 class="reveal">Path 1: The Status Quo Roller Coaster</h3>
-
-        <p class="reveal">You keep relying on the annual tax-season spike.</p>
-
-        <p class="reveal">You watch client files go cold every May, knowing there's advisory revenue sitting untouched on your server.</p>
-
-        <p class="reveal">You keep worrying about rising overhead, software price hikes, and seasonal cash-flow lulls — hoping word-of-mouth brings in enough new compliance clients to replace the ones who quietly drop off each year.</p>
-
-        <h3 class="reveal">Path 2: A Quiet System Inside Your Practice</h3>
-
-        <p class="reveal">You apply this week.</p>
-
-        <p class="reveal">By the end of the month you have an audited client list, five check-ins you've approved, and a booking page.</p>
-
-        <p class="reveal">Some clients ignore it.</p>
-
-        <p class="reveal">Some say not now.</p>
-
-        <p class="reveal">A few reply — and in the quiet months you spend an hour with someone who already trusts you, talking about their business.</p>
-
-        <p class="reveal">Whether that becomes a retainer depends on that conversation, which is the work you're already good at.</p>
-
-        <p class="reveal">One path is another year of the same seasonal worry.</p>
-
-        <p class="reveal">The other is a quiet start on owning your firm's growth.</p>
-
-        <hr class="reveal">
-
-        <h2 class="reveal">How to Apply</h2>
-
-        <p class="reveal">I build every audit and every set of communications by hand, so I take 5 practices per month.</p>
-
-        <p class="reveal">When those slots are filled, applications close until the following month.</p>
-
-        <ol class="stagger reveal">
-            <li><strong>Apply:</strong> Complete a brief 2-minute Practice Audit Application using the link below.</li>
-            <li><strong>Review:</strong> I review it to confirm your practice has at least 80 client files.</li>
-            <li><strong>Onboarding:</strong> If accepted, we hold a 20-minute onboarding call to cover your firm's preferences.</li>
-            <li><strong>Build:</strong> Over the next 30 days I build and launch the system while you keep doing client work.</li>
-        </ol>
-
-        <div class="cta-wrap reveal">
-            <a href="https://tally.so/r/7XqZM6" class="cta-button" target="_blank" rel="noopener">Apply For Your Practice Audit</a>
-            <span class="cta-sub">2-minute application. No call required to apply.</span>
-        </div>
-
-        <hr class="reveal">
-
-        <p class="reveal"><strong>P.S.</strong> If you're worried about irritating your clients, you're right to be.</p>
-
-        <p class="reveal">That's why nothing goes out without your approval.</p>
-
-        <p class="reveal">And every note comes from you, in your voice.</p>
-
-        <p class="reveal">If the first one doesn't read like something you'd have written, it doesn't go out.</p>
-
-        <div class="footer reveal">
-            <p>The Client Recovery Engine · <a href="https://recovery.campaignarchitect.qzz.io">recovery.campaignarchitect.qzz.io</a></p>
-        </div>
-
+<body class="selection:bg-[#e8dff3] selection:text-[#241728]">
+
+  <!-- Reading Progress Bar -->
+  <div id="reading-progress" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       MINIMAL EDITORIAL TOP BAR
+       ======================================================================== -->
+  <header class="sticky top-0 z-40 bg-[#fbf8f3]/90 backdrop-blur-md border-b border-[#eae3d8]">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Mark -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <span class="w-8 h-8 rounded-xl bg-[#241728] text-[#fbf8f3] flex items-center justify-center font-serif-display font-bold text-sm shadow-sm">
+          LF
+        </span>
+        <span class="font-serif-display font-bold text-lg text-[#241728]">
+          The Lead Filter System
+        </span>
+      </a>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-3">
+        <a
+          href="mailto:hello@campaignarchitect.qzz.io?subject=Free%20Preview%20Request%20%E2%80%94%20The%20Lead%20Filter%20System"
+          class="hidden sm:inline-flex text-xs font-medium text-[#786d7c] hover:text-[#241728] px-3 py-2 rounded-lg hover:bg-[#f2ece1] transition-colors"
+        >
+          hello@campaignarchitect.qzz.io
+        </a>
+        <a
+          href="mailto:hello@campaignarchitect.qzz.io?subject=Free%20Preview%20Request%20%E2%80%94%20The%20Lead%20Filter%20System&body=Hi%20Odhiambo%2C%20I'd%20like%20to%20see%20a%20free%20preview%20of%20The%20Lead%20Filter%20System.%0A%0ABusiness%20Name%3A%20%0AWhat%20I%20Sell%3A%20%0ALink%20to%20Listings%3A%20"
+          class="btn-plum px-4 py-2 text-xs sm:text-sm inline-block"
+        >
+          Get Free Preview
+        </a>
+      </div>
     </div>
+  </header>
 
-    <script>
-        (function () {
-            var bar = document.getElementById('progressBar');
-            var ticking = false;
-            window.addEventListener('scroll', function () {
-                if (!ticking) {
-                    window.requestAnimationFrame(function () {
-                        var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-                        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
-                        var pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-                        bar.style.width = pct + '%';
-                        ticking = false;
-                    });
-                    ticking = true;
-                }
-            }, { passive: true });
+  <main>
 
-            if ('IntersectionObserver' in window) {
-                var observer = new IntersectionObserver(function (entries) {
-                    entries.forEach(function (entry) {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add('visible');
-                            observer.unobserve(entry.target);
-                        }
-                    });
-                }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    <!-- ======================================================================
+         1. HERO SECTION (2-Column Editorial + Floating Smartphone Preview)
+         ====================================================================== -->
+    <section class="max-w-5xl mx-auto px-5 sm:px-8 pt-12 pb-16 sm:pt-20 sm:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
 
-                document.querySelectorAll('.reveal, .reveal-left, h2').forEach(function (el) {
-                    observer.observe(el);
-                });
-            } else {
-                document.querySelectorAll('.reveal, .reveal-left, h2').forEach(function (el) {
-                    el.classList.add('visible');
-                });
+        <!-- Left Editorial Copy (7 Cols) -->
+        <div class="lg:col-span-7 space-y-6">
+          <h1 class="font-serif-display text-3xl sm:text-5xl font-extrabold text-[#241728] leading-[1.12]">
+            Stop Wasting Hours On Jiji Leads Who Never Buy — And Never Fall For Another Fake M-Pesa Screenshot Again
+          </h1>
+
+          <p class="text-base sm:text-lg text-[#473c4b] leading-relaxed font-normal">
+            <strong class="font-semibold text-[#241728]">Fewer "is this available?" messages. More buyers who trust you before they write. A done-for-you WhatsApp and web setup for Kenyan sellers whose items are worth the trouble. Live within 7 days. For the first five clients, you see a preview before you pay anything.</strong>
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a
+              href="mailto:hello@campaignarchitect.qzz.io?subject=Free%20Preview%20Request%20%E2%80%94%20The%20Lead%20Filter%20System&body=Hi%20Odhiambo%2C%20I'd%20like%20to%20see%20a%20free%20preview%20of%20The%20Lead%20Filter%20System.%0A%0ABusiness%20Name%3A%20%0AWhat%20I%20Sell%3A%20%0ALink%20to%20Listings%3A%20"
+              class="btn-plum px-6 py-3.5 inline-block"
+            >
+              See Your Free Preview First
+            </a>
+            <a
+              href="#how-it-works"
+              class="btn-outline-soft px-5 py-3.5 inline-block"
+            >
+              How It Works ↓
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Smartphone Mockup on Soft Pastel Blob (5 Cols) -->
+        <div class="lg:col-span-5 relative flex justify-center">
+          <!-- Pastel Peach/Lavender Organic Backdrop -->
+          <div class="absolute -inset-4 sm:-inset-6 bg-[#f5dfd0]/80 organic-blob -z-10 transform rotate-3" aria-hidden="true"></div>
+          <div class="absolute -bottom-4 -left-2 w-40 h-40 bg-[#e8dff3]/90 organic-blob-alt -z-10" aria-hidden="true"></div>
+
+          <!-- Realistic Phone Frame showing Evening Dispatch -->
+          <div class="phone-frame w-full max-w-[300px]">
+            <!-- Status Notch -->
+            <div class="bg-[#241728] text-[#fbf8f3] px-5 pt-2 pb-3 flex items-center justify-between text-[11px]">
+              <span class="font-semibold">9:00 PM</span>
+              <span class="w-16 h-3.5 bg-black/50 rounded-full"></span>
+              <span>4G · 84%</span>
+            </div>
+
+            <!-- WhatsApp Business Header -->
+            <div class="bg-[#1f563b] text-white px-4 py-3 flex items-center justify-between">
+              <div>
+                <div class="text-xs font-bold tracking-tight">Your Shop · WhatsApp Business</div>
+                <div class="text-[10px] text-emerald-200">Pre-Qualified Enquiries</div>
+              </div>
+              <span class="text-[10px] bg-white/15 px-2 py-0.5 rounded-full font-medium">7 Active</span>
+            </div>
+
+            <!-- Phone Body -->
+            <div class="p-3.5 bg-[#f7f4ee] space-y-2.5">
+              <!-- Label Pills -->
+              <div class="flex gap-1.5 overflow-hidden text-[10px] font-semibold">
+                <span class="bg-[#dcebe2] text-[#1f563b] px-2 py-0.5 rounded-full">Serious (2)</span>
+                <span class="bg-[#f8ecd0] text-[#664d16] px-2 py-0.5 rounded-full">New Lead (5)</span>
+                <span class="bg-[#e8dff3] text-[#4b325c] px-2 py-0.5 rounded-full">Paid</span>
+              </div>
+
+              <!-- Pre-filled Buyer Message -->
+              <div class="bg-white rounded-2xl rounded-tl-sm p-3 shadow-xs border border-[#ebe4d8] text-[12px] leading-snug text-[#241728]">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-bold text-[#1f563b] text-[11px]">Serious Buyer · Westlands</span>
+                  <span class="text-[10px] text-[#786d7c]">8:54 PM</span>
+                </div>
+                "Hi, I'm interested in the <strong>[item]</strong>. I'm in <strong>[area]</strong>. My budget is <strong>KES [amount]</strong>. Pickup or delivery?"
+              </div>
+
+              <!-- One-Tap Quick Reply Preview -->
+              <div class="bg-[#e3f5ea] rounded-2xl rounded-tr-sm p-3 border border-[#c6e6d1] text-[11.5px] leading-snug text-[#1a3d2b] ml-4">
+                <div class="text-[9.5px] uppercase tracking-wider font-bold text-[#256847] mb-0.5">1-Tap Quick Reply</div>
+                "Pay to Till [number]. I confirm it in my M-Pesa account before handing over."
+              </div>
+
+              <!-- Bottom Status -->
+              <div class="pt-1 text-center text-[10.5px] text-[#786d7c]">
+                Done by 9:15 PM · Zero fake screenshots
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         2. THE 9 PM STORY & "IT ISN'T YOUR FAULT" (Clean Editorial Reading Column)
+         ====================================================================== -->
+    <section class="max-w-3xl mx-auto px-5 sm:px-8 py-14 border-t border-[#eae3d8] reveal-block">
+      <div class="space-y-5 text-[16.5px] sm:text-[17.5px] leading-[1.75] text-[#352b39]">
+        <p class="font-serif-display text-2xl sm:text-3xl font-bold text-[#241728] leading-snug">
+          It's 9 pm. You're done for the day. You check your phone.
+        </p>
+
+        <p>Forty-seven unread WhatsApp messages from your listings.</p>
+
+        <!-- Chat Bubbles Illustration of the 47 Messages -->
+        <div class="my-7 p-5 sm:p-6 rounded-2xl bg-[#f3ede3]/70 border border-[#e6dec8] space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 bg-white px-4 py-3 rounded-xl border border-[#ebe3d6]">
+            <span class="font-medium text-[#241728]">"Is this still available?"</span>
+            <span class="text-sm text-[#786d7c]">It says so in the listing.</span>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 bg-white px-4 py-3 rounded-xl border border-[#ebe3d6]">
+            <span class="font-medium text-[#241728]">"What's your last price?"</span>
+            <span class="text-sm text-[#786d7c]">The price is the price.</span>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 bg-white px-4 py-3 rounded-xl border border-[#ebe3d6]">
+            <span class="font-medium text-[#241728]">"Can I pay after delivery?"</span>
+            <span class="text-sm font-semibold text-[#8c3b2b]">No.</span>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 bg-white px-4 py-3 rounded-xl border border-[#ebe3d6]">
+            <span class="font-medium text-[#241728]">"I've sent the money, check your M-Pesa."</span>
+            <span class="text-sm text-[#786d7c]">You check. Nothing. A screenshot is not a payment.</span>
+          </div>
+        </div>
+
+        <p>Maybe one message in forty-seven is a real buyer. Finding it takes an hour.</p>
+
+        <p>
+          You have probably done this for a long time. The same questions, the same time-wasters, the same small dread when the phone buzzes.
+        </p>
+
+        <p>
+          And here is the part that costs the most. Some of your best buyers will never message you. They see a listing, no website, no Google profile, no way to tell whether you are a real business, and they quietly move on to the next seller.
+        </p>
+
+        <p class="font-medium text-[#241728]">
+          Your stock may be fine and your prices may be fair. The problem is that nothing tells a stranger you are real before they say hello.
+        </p>
+      </div>
+
+      <!-- Sub-section: It isn't your fault -->
+      <div class="mt-14 pt-10 border-t border-[#eae3d8] space-y-4">
+        <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-[#241728]">
+          It isn't your fault
+        </h2>
+        <p>
+          Nobody gave you a system. You were given a listing page and a phone number. Along the way you were probably pitched by web designers who promised a five-page website for KES 15,000, took a deposit, and either disappeared or delivered something that looked worse than your listing.
+        </p>
+        <p>
+          If that has happened to you, you are right to be careful. So I do this in an order that protects you: you see the preview first, and you pay in two halves.
+        </p>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. WHAT STAYING STUCK ACTUALLY COSTS + INTERACTIVE SELF-CHECK
+         ====================================================================== -->
+    <section class="max-w-5xl mx-auto px-5 sm:px-8 py-14 border-t border-[#eae3d8] reveal-block">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+        <!-- Editorial Copy (6 Cols) -->
+        <div class="lg:col-span-6 space-y-4 text-[16.5px] leading-[1.75]">
+          <span class="soft-pill bg-[#f5dfd0]/70 text-[#7c3522]">
+            Run Your Own Numbers
+          </span>
+          <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-[#241728]">
+            What staying stuck actually costs
+          </h2>
+          <p>Put your own numbers in this. You don't need mine.</p>
+          <p>
+            How many hours a week go on messages that lead nowhere? Multiply that by four. What is an hour of your time worth to you? That is a cost you are already paying, every month, whether or not you ever buy anything from me.
+          </p>
+          <p>
+            Then add the scams. How many fake screenshots, fake payment confirmations, or refund-link tricks have you dealt with in the last year? Each one that gets past you is a direct loss. Each one you catch still cost you time and trust.
+          </p>
+          <p>
+            Then add the buyers you never see. The ones who looked at your listing, found no website, no Google profile, no way to check you were real, and moved on. You will never know their names. You only know the month felt slower than it should have.
+          </p>
+          <p class="font-semibold text-[#241728]">
+            That is the number to compare against KES 25,000. Not the price of a website. The cost of the problem you already have.
+          </p>
+        </div>
+
+        <!-- Soft Pastel Interactive Worksheet Card (6 Cols) -->
+        <div class="lg:col-span-6 editorial-card p-6 sm:p-8 bg-white">
+          <div class="flex items-center justify-between mb-5">
+            <h3 class="font-serif-display text-xl font-bold text-[#241728]">
+              Your Monthly Cost Worksheet
+            </h3>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#f8ecd0] text-[#664d16]">
+              Interactive
+            </span>
+          </div>
+
+          <div class="space-y-5">
+            <div>
+              <div class="flex justify-between text-sm font-medium mb-2">
+                <label for="hours-input" class="text-[#3d3142]">Hours wasted per week on dead-end chats</label>
+                <span id="hours-display" class="font-bold text-[#241728]">6 hrs / wk</span>
+              </div>
+              <input id="hours-input" type="range" min="1" max="25" value="6" class="w-full" oninput="updateLedger()" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm font-medium mb-2">
+                <label for="rate-input" class="text-[#3d3142]">What 1 hour of your time is worth (KES)</label>
+                <span id="rate-display" class="font-bold text-[#241728]">KES 800</span>
+              </div>
+              <input id="rate-input" type="range" min="200" max="5000" step="100" value="800" class="w-full" oninput="updateLedger()" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm font-medium mb-2">
+                <label for="scam-input" class="text-[#3d3142]">Scam / fake-screenshot losses in last 12 mos</label>
+                <span id="scam-display" class="font-bold text-[#241728]">KES 12,000</span>
+              </div>
+              <input id="scam-input" type="range" min="0" max="100000" step="1000" value="12000" class="w-full" oninput="updateLedger()" />
+            </div>
+
+            <div class="p-4 rounded-2xl bg-[#fbf8f3] border border-[#eae3d8] space-y-2">
+              <div class="flex justify-between text-sm text-[#786d7c]">
+                <span>Wasted time (hours × 4 weeks × hourly value)</span>
+                <span id="time-cost-out" class="font-semibold text-[#241728]">KES 19,200 / mo</span>
+              </div>
+              <div class="flex justify-between text-sm text-[#786d7c]">
+                <span>Monthly share of annual scam losses</span>
+                <span id="scam-cost-out" class="font-semibold text-[#241728]">KES 1,000 / mo</span>
+              </div>
+              <div class="pt-2.5 border-t border-[#e5ddd0] flex justify-between items-baseline">
+                <span class="text-sm font-semibold text-[#241728]">Your visible monthly cost</span>
+                <span id="total-cost-out" class="font-serif-display text-2xl font-extrabold text-[#241728]">KES 20,200 / mo</span>
+              </div>
+              <p class="text-xs text-[#786d7c] pt-1">
+                Compare against KES 25,000 one-time — before counting unseen buyers who moved on.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. YOUR WHATSAPP IS YOUR OFFICE & THE THREE PARTS (Alternating Feature Rows)
+         ====================================================================== -->
+    <section class="max-w-5xl mx-auto px-5 sm:px-8 py-14 border-t border-[#eae3d8] space-y-16">
+
+      <!-- Intro Header: Your WhatsApp is your office -->
+      <div class="max-w-2xl mx-auto text-center space-y-4 reveal-block">
+        <span class="soft-pill bg-[#dcebe2] text-[#1f563b]">
+          The Reception Desk
+        </span>
+        <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-[#241728]">
+          Your WhatsApp is your office
+        </h2>
+        <p>
+          Right now it is an office with no sign on the door, no reception desk and no rules about who walks in.
+        </p>
+        <p class="text-[#241728] font-medium">
+          The Lead Filter System puts those in place. It is not a brochure website. It is a small set of tools around the way you already sell, built so that serious buyers find it easy to trust you, and time-wasters meet a few polite questions before they reach you.
+        </p>
+      </div>
+
+      <!-- The Three Parts Heading -->
+      <div class="text-center reveal-block">
+        <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-[#241728]">
+          The three parts
+        </h2>
+      </div>
+
+      <!-- PART 1: Text Left, Credibility Page Card Right -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center reveal-block">
+        <div class="lg:col-span-6 space-y-4">
+          <span class="soft-pill bg-[#f8ecd0] text-[#664d16]">Part 01</span>
+          <h3 class="font-serif-display text-2xl sm:text-3xl font-bold text-[#241728]">
+            1. The Credibility Page.
+          </h3>
+          <p>
+            A fast, mobile-first website of 3 to 5 pages with your real photos, prices, business name, location, opening hours and M-Pesa till or paybill number, and a "Tap to Enquire" WhatsApp button. It makes a stranger's first question, "is this seller real?", easier to answer, so a buyer who would have quietly moved on can see your real stock, prices and location before deciding whether to message you.
+          </p>
+        </div>
+
+        <div class="lg:col-span-6 relative flex justify-center">
+          <div class="absolute -inset-3 bg-[#f8ecd0]/80 organic-blob -z-10" aria-hidden="true"></div>
+          <div class="editorial-card w-full max-w-md p-5 space-y-4">
+            <div class="flex items-center justify-between border-b border-[#efe9df] pb-3">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#e07a5f]"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#f2cc8f]"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#81b29a]"></span>
+                <span class="ml-2 text-xs font-medium text-[#786d7c]">yourbusiness.co.ke</span>
+              </div>
+              <span class="text-[11px] font-semibold text-[#1f563b] bg-[#dcebe2] px-2.5 py-0.5 rounded-full">Verified Info</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-3 rounded-xl bg-[#fbf8f3] border border-[#eee7db]">
+                <div class="text-[11px] text-[#786d7c]">Physical Location</div>
+                <div class="text-xs font-bold text-[#241728] mt-0.5">Shop Address &amp; Map</div>
+              </div>
+              <div class="p-3 rounded-xl bg-[#fbf8f3] border border-[#eee7db]">
+                <div class="text-[11px] text-[#786d7c]">Opening Hours</div>
+                <div class="text-xs font-bold text-[#241728] mt-0.5">Mon–Sat · 8am–6pm</div>
+              </div>
+              <div class="p-3 rounded-xl bg-[#fbf8f3] border border-[#eee7db]">
+                <div class="text-[11px] text-[#786d7c]">M-Pesa Till / Paybill</div>
+                <div class="text-xs font-bold text-[#241728] mt-0.5">Displayed Clearly</div>
+              </div>
+              <div class="p-3 rounded-xl bg-[#fbf8f3] border border-[#eee7db]">
+                <div class="text-[11px] text-[#786d7c]">Real Stock &amp; Prices</div>
+                <div class="text-xs font-bold text-[#241728] mt-0.5">No "DM for price"</div>
+              </div>
+            </div>
+
+            <div class="w-full py-2.5 rounded-xl bg-[#1f563b] text-white text-center text-xs font-semibold">
+              Tap to Enquire on WhatsApp →
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PART 2: Pre-Qualification Card Left, Text Right -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center reveal-block">
+        <div class="lg:col-span-6 order-2 lg:order-1 relative flex justify-center">
+          <div class="absolute -inset-3 bg-[#e8dff3]/85 organic-blob-alt -z-10" aria-hidden="true"></div>
+          <div class="editorial-card w-full max-w-md p-5 space-y-3.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#6d4c7d]">WhatsApp Business Setup</div>
+            <div class="p-3.5 rounded-xl bg-[#f7f3fb] border border-[#e6dcf0] text-xs space-y-1.5">
+              <div class="font-bold text-[#241728]">Pre-Filled Enquiry Prompt</div>
+              <p class="text-[#473c4b] italic">
+                "Hi, I'm interested in the [item]. I'm in [area]. My budget is KES [amount]. Pickup or delivery?"
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#f2ecf7] text-[#4b325c]">Greeting Message</span>
+              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#f2ecf7] text-[#4b325c]">Away Message</span>
+              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#f2ecf7] text-[#4b325c]">1-Tap Quick Replies</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-[#fbf8f3] border border-[#e5ddd0]">New Lead</span>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-[#dcebe2] text-[#1f563b]">Serious</span>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-[#f8ecd0] text-[#664d16]">Negotiating</span>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-[#e8dff3] text-[#4b325c]">Paid</span>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-[#f5dfd0] text-[#7c3522]">Delivered</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 order-1 lg:order-2 space-y-4">
+          <span class="soft-pill bg-[#e8dff3] text-[#4b325c]">Part 02</span>
+          <h3 class="font-serif-display text-2xl sm:text-3xl font-bold text-[#241728]">
+            2. The Pre-Qualification Link and WhatsApp Business setup.
+          </h3>
+          <p>
+            The enquiry button opens WhatsApp with a message already started: which item, where the buyer is, their budget, and pickup or delivery. It cannot force anyone to answer, but it prompts the right details, so fewer messages arrive as just "price?" and you spend your evening on people who have already told you what they want. I also set up your greeting message, away message, quick replies so the answers you type every day take one tap, and labels (New Lead, Serious, Negotiating, Paid, Delivered).
+          </p>
+        </div>
+      </div>
+
+      <!-- PART 3: Text Left, Payment Safety Card Right -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center reveal-block">
+        <div class="lg:col-span-6 space-y-4">
+          <span class="soft-pill bg-[#dcebe2] text-[#1f563b]">Part 03</span>
+          <h3 class="font-serif-display text-2xl sm:text-3xl font-bold text-[#241728]">
+            3. The Payment Safety Checklist.
+          </h3>
+          <p>
+            One page, written for how you actually sell. It covers how to confirm a payment in your own M-Pesa account or statement before you hand anything over, why a screenshot or a forwarded message is not proof, and how to handle high-value sales and meetings safely, so you know exactly what to check before you hand anything over.
+          </p>
+        </div>
+
+        <div class="lg:col-span-6 relative flex justify-center">
+          <div class="absolute -inset-3 bg-[#dcebe2]/80 organic-blob -z-10" aria-hidden="true"></div>
+          <div class="editorial-card w-full max-w-md p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#1f563b]">1-Page Counter Routine</span>
+              <span class="text-xs font-semibold text-[#786d7c]">M-Pesa Verification</span>
+            </div>
+            <div class="space-y-2 text-xs text-[#241728]">
+              <div class="p-2.5 rounded-xl bg-[#fbf8f3] border border-[#eae3d8] flex items-center gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-[#dcebe2] text-[#1f563b] font-bold flex items-center justify-center shrink-0">1</span>
+                <span>Verify directly in your M-Pesa account/statement</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-[#fbf8f3] border border-[#eae3d8] flex items-center gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-[#dcebe2] text-[#1f563b] font-bold flex items-center justify-center shrink-0">2</span>
+                <span>Zero handover before balance reflects</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-[#fbf8f3] border border-[#eae3d8] flex items-center gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-[#dcebe2] text-[#1f563b] font-bold flex items-center justify-center shrink-0">3</span>
+                <span>Public-place protocol for high-value items</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ======================================================================
+         5. WHAT IT LOOKS LIKE (Actual Scripts & Rules)
+         ====================================================================== -->
+    <section class="max-w-5xl mx-auto px-5 sm:px-8 py-14 border-t border-[#eae3d8] reveal-block">
+      <div class="max-w-2xl mb-10">
+        <span class="soft-pill bg-[#f8ecd0] text-[#664d16] mb-3">Actual Templates</span>
+        <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-[#241728]">
+          What it looks like
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Card 1: Buyer Message -->
+        <div class="editorial-card p-6 flex flex-col justify-between bg-[#f7f3fb]/60">
+          <div class="space-y-3">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#6d4c7d]">Buyer Tap-to-Enquire</div>
+            <p class="text-sm font-medium text-[#241728]">
+              The message a buyer sends when they tap Enquire:
+            </p>
+            <blockquote class="p-4 rounded-2xl bg-white border border-[#e6dcf0] text-sm italic text-[#241728] leading-relaxed">
+              "Hi, I'm interested in the [item]. I'm in [area]. My budget is KES [amount]. Pickup or delivery?"
+            </blockquote>
+          </div>
+        </div>
+
+        <!-- Card 2: Five Quick Replies -->
+        <div class="editorial-card p-6 space-y-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#1f563b]">One-Tap Answers</div>
+          <p class="text-sm font-medium text-[#241728]">
+            Five of the quick replies, set up for your business:
+          </p>
+          <ul class="space-y-2.5 text-xs sm:text-[13px] text-[#352b39] leading-relaxed">
+            <li class="p-2.5 rounded-xl bg-[#fbf8f3] border border-[#eee7db]">
+              "Yes, it's available. Where are you based, and do you want pickup or delivery?"
+            </li>
+            <li class="p-2.5 rounded-xl bg-[#fbf8f3] border border-[#eee7db]">
+              "The price is KES [price], as listed."
+            </li>
+            <li class="p-2.5 rounded-xl bg-[#fbf8f3] border border-[#eee7db]">
+              "I don't take payment after delivery. I confirm payment before anything leaves my hands."
+            </li>
+            <li class="p-2.5 rounded-xl bg-[#fbf8f3] border border-[#eee7db]">
+              "We're at [location], open [hours]. Please message before you come."
+            </li>
+            <li class="p-2.5 rounded-xl bg-[#fbf8f3] border border-[#eee7db]">
+              "Pay to Till [number]. I confirm it in my M-Pesa account before handing over."
+            </li>
+          </ul>
+        </div>
+
+        <!-- Card 3: Payment Safety Checklist Rules -->
+        <div class="editorial-card p-6 flex flex-col justify-between bg-[#f4faf6]/70">
+          <div class="space-y-3">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#1f563b]">Safety Rules</div>
+            <p class="text-sm font-medium text-[#241728]">
+              The first rules on the Payment Safety Checklist:
+            </p>
+            <ol class="space-y-2.5 text-xs sm:text-[13px] text-[#241728] leading-relaxed">
+              <li class="flex gap-2.5">
+                <span class="font-bold text-[#1f563b]">1.</span>
+                <span>Confirm every payment in your own M-Pesa account or statement. A screenshot or forwarded message is not payment.</span>
+              </li>
+              <li class="flex gap-2.5">
+                <span class="font-bold text-[#1f563b]">2.</span>
+                <span>Hand over nothing until the money shows in your account.</span>
+              </li>
+              <li class="flex gap-2.5">
+                <span class="font-bold text-[#1f563b]">3.</span>
+                <span>Meet buyers for high-value items in a public place.</span>
+              </li>
+              <li class="flex gap-2.5">
+                <span class="font-bold text-[#1f563b]">4.</span>
+                <span>Never share your PIN, login or any verification code with anyone.</span>
+              </li>
+            </ol>
+          </div>
+          <p class="pt-4 mt-4 border-t border-[#d8eadf] text-xs font-semibold text-[#1f563b]">
+            In your preview, you see the page with your own business name and items.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. WHAT YOU GET & WHAT THIS WILL AND WON'T DO
+         ====================================================================== -->
+    <section class="max-w-5xl mx-auto px-5 sm:px-8 py-14 border-t border-[#eae3d8] reveal-block">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+
+        <!-- What You Get (7 Cols) -->
+        <div class="lg:col-span-7 editorial-card p-6 sm:p-8 space-y-5">
+          <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-[#241728]">
+            What you get
+          </h2>
+
+          <ul class="space-y-3 text-[15.5px] text-[#352b39]">
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-[#dcebe2] text-[#1f563b] flex items-center justify-center text-xs font-bold mt-0.5 shrink-0">✓</span>
+              <span>A 3 to 5 page mobile-first website, live on a .co.ke domain registered in your name for 1 year</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-[#dcebe2] text-[#1f563b] flex items-center justify-center text-xs font-bold mt-0.5 shrink-0">✓</span>
+              <span>Your photos, prices, location and hours, with a WhatsApp enquiry button and your M-Pesa till or paybill number shown on the page (the site displays it; it does not take payments)</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-[#dcebe2] text-[#1f563b] flex items-center justify-center text-xs font-bold mt-0.5 shrink-0">✓</span>
+              <span>The pre-filled WhatsApp enquiry link</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-[#dcebe2] text-[#1f563b] flex items-center justify-center text-xs font-bold mt-0.5 shrink-0">✓</span>
+              <span>WhatsApp Business setup: greeting, away message, quick replies and labels</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-[#dcebe2] text-[#1f563b] flex items-center justify-center text-xs font-bold mt-0.5 shrink-0">✓</span>
+              <span>Google Business Profile: I create or complete it and submit it for verification</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-[#dcebe2] text-[#1f563b] flex items-center justify-center text-xs font-bold mt-0.5 shrink-0">✓</span>
+              <span>A printable A4 shop poster with a QR code to your page</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-[#dcebe2] text-[#1f563b] flex items-center justify-center text-xs font-bold mt-0.5 shrink-0">✓</span>
+              <span>The one-page Payment Safety Checklist</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-[#dcebe2] text-[#1f563b] flex items-center justify-center text-xs font-bold mt-0.5 shrink-0">✓</span>
+              <span>A short privacy page</span>
+            </li>
+          </ul>
+
+          <p class="pt-4 border-t border-[#eae3d8] text-sm font-medium text-[#241728]">
+            You do not have to write anything. With your permission, I take your photos, prices and descriptions from your existing WhatsApp catalog, Instagram or listings.
+          </p>
+        </div>
+
+        <!-- What This Will and Won't Do (5 Cols) -->
+        <div class="lg:col-span-5 flex flex-col justify-center space-y-5">
+          <span class="soft-pill bg-[#f5dfd0] text-[#7c3522] w-fit">
+            Clear Boundaries
+          </span>
+          <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-[#241728]">
+            What this will and won't do
+          </h2>
+          <p>
+            It will give you a live, professional page, a WhatsApp setup that saves you typing, a Google profile that people can find, and a routine for checking payments.
+          </p>
+          <p>
+            It will not promise a number of sales, or a percentage of time-wasters filtered out. I can't control Google's verification or ranking, so I submit your profile but don't promise where it appears. And no system stops every scam attempt. The checklist gives you a routine that makes the common ones fail.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. SOFT LAVENDER BAND: "A NOTE FROM THE FOUNDER" STYLE SECTION
+         (Inspired directly by the Loaf reference screenshot)
+         ====================================================================== -->
+    <section class="bg-[#f2ecf7] py-16 sm:py-24 px-5 sm:px-8 my-6 reveal-block">
+      <div class="max-w-2xl mx-auto text-center mb-8">
+        <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-[#241728]">
+          You don't have to trust me. Look at the preview.
+        </h2>
+      </div>
+
+      <div class="letter-paper-card max-w-2xl mx-auto p-7 sm:p-11 space-y-5 text-[16.5px] text-[#352b39] leading-relaxed">
+        <p>
+          I'm not asking you to believe anything I say in this letter. I'm asking you to look at a live preview with your own business name and a few of your real items on it. If it doesn't look like something you would be proud to send to a serious buyer, you say no and we are done. No deposit, no hard feelings.
+        </p>
+        <p class="font-semibold text-[#241728]">
+          That is the proof. Not a testimonial, not a case study. Your own name on your own page.
+        </p>
+        <p>
+          I'm also new at this. I don't have case studies for this offer yet, and I won't invent any. That is why the first five clients get the preview first and the two-halves payment. If it works for you, I will ask for a short, honest testimonial. You can say no.
+        </p>
+
+        <div class="pt-5 border-t border-[#eae3d8] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-2xl bg-[#241728] text-[#fbf8f3] font-serif-display font-bold text-base flex items-center justify-center shrink-0">
+              OI
+            </div>
+            <div>
+              <span class="font-serif-display italic font-bold text-lg text-[#241728] block leading-tight">
+                Odhiambo Isaya
+              </span>
+              <span class="text-xs text-[#786d7c] block mt-0.5">
+                Campaign Architect · Jamia Mall, 3rd Floor, Ngong Rd, Nairobi
+              </span>
+            </div>
+          </div>
+          <a
+            href="mailto:hello@campaignarchitect.qzz.io"
+            class="text-xs font-semibold text-[#256847] underline hover:text-[#1a4a32]"
+          >
+            hello@campaignarchitect.qzz.io
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         8. HOW IT WORKS, WHAT IT COSTS, WORTH & YOUR PROTECTION
+         ====================================================================== -->
+    <section id="how-it-works" class="max-w-5xl mx-auto px-5 sm:px-8 py-14 space-y-16 reveal-block">
+
+      <!-- How It Works + Your Protection -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-7 space-y-6">
+          <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-[#241728]">
+            How it works
+          </h2>
+          <ol class="space-y-4">
+            <li class="flex gap-4">
+              <span class="w-7 h-7 rounded-full bg-[#241728] text-[#fbf8f3] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <span>Email me at <a href="mailto:hello@campaignarchitect.qzz.io?subject=Free%20Preview%20Request%20%E2%80%94%20The%20Lead%20Filter%20System" class="font-semibold underline text-[#256847]">hello@campaignarchitect.qzz.io</a> with your business name, what you sell and a link to your listings.</span>
+            </li>
+            <li class="flex gap-4">
+              <span class="w-7 h-7 rounded-full bg-[#241728] text-[#fbf8f3] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <span>For the first five clients, I send a live preview with your business name and a few of your real items. It is free and there is no obligation.</span>
+            </li>
+            <li class="flex gap-4">
+              <span class="w-7 h-7 rounded-full bg-[#241728] text-[#fbf8f3] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <span>If you like it, you pay the first 50% by M-Pesa and send your photos and prices, or give me permission to take them from your existing listings.</span>
+            </li>
+            <li class="flex gap-4">
+              <span class="w-7 h-7 rounded-full bg-[#241728] text-[#fbf8f3] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
+              <span>I build and set up everything. It goes live within 7 days of receiving your content.</span>
+            </li>
+            <li class="flex gap-4">
+              <span class="w-7 h-7 rounded-full bg-[#241728] text-[#fbf8f3] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">5</span>
+              <span>You check it, and you can ask for up to two rounds of changes. When the site is live, your WhatsApp is set up and your Google profile is submitted, you pay the second 50%.</span>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Your Protection Card -->
+        <div class="lg:col-span-5">
+          <div class="editorial-card p-6 sm:p-7 bg-[#dcebe2]/40 border-[#c6e6d1] space-y-4">
+            <span class="soft-pill bg-[#dcebe2] text-[#1f563b]">Written Protection</span>
+            <h2 class="font-serif-display text-2xl font-bold text-[#241728]">
+              Your protection
+            </h2>
+            <ul class="space-y-3 text-[15px] text-[#241728]">
+              <li class="flex items-start gap-2.5">
+                <span class="font-bold text-[#1f563b]">✓</span>
+                <span>You see a preview before you pay anything (first five clients).</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="font-bold text-[#1f563b]">✓</span>
+                <span>You pay in two halves, and the second only when the site is live, your WhatsApp is set up and your Google profile is submitted.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="font-bold text-[#1f563b]">✓</span>
+                <span>If it is not live within 7 days of me receiving your photos and prices, you get your deposit back and the domain stays yours if you want it.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- What It Costs -->
+      <div class="pt-10 border-t border-[#eae3d8] space-y-6">
+        <div class="max-w-2xl">
+          <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-[#241728]">
+            What it costs
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Tier 1 -->
+          <div class="editorial-card p-6 flex flex-col justify-between border-2 border-[#241728]">
+            <div class="space-y-3">
+              <span class="soft-pill bg-[#f2ecf7] text-[#4b325c]">Core Setup</span>
+              <h3 class="font-serif-display text-xl font-bold text-[#241728]">
+                The Lead Filter
+              </h3>
+              <div class="font-serif-display text-2xl font-extrabold text-[#241728]">
+                KES 25,000 <span class="font-sans-clean text-xs font-medium text-[#786d7c]">one-time</span>
+              </div>
+              <p class="text-sm text-[#352b39] leading-relaxed">
+                <strong>The Lead Filter: KES 25,000 one-time.</strong> Everything above, for up to 10 products or listings. Pay KES 12,500 to start and KES 12,500 when it is live.
+              </p>
+            </div>
+          </div>
+
+          <!-- Tier 2 -->
+          <div class="editorial-card p-6 flex flex-col justify-between">
+            <div class="space-y-3">
+              <span class="soft-pill bg-[#f8ecd0] text-[#664d16]">Larger Catalog</span>
+              <h3 class="font-serif-display text-xl font-bold text-[#241728]">
+                The Growth System
+              </h3>
+              <div class="font-serif-display text-2xl font-extrabold text-[#241728]">
+                KES 35,000 <span class="font-sans-clean text-xs font-medium text-[#786d7c]">one-time</span>
+              </div>
+              <p class="text-sm text-[#352b39] leading-relaxed">
+                <strong>The Growth System: KES 35,000 one-time.</strong> Everything above, for up to 25 products or listings, with light photo cleanup (cropping and brightness only, never changes that make an item look better than it is). Pay KES 17,500 to start and KES 17,500 when it is live.
+              </p>
+            </div>
+          </div>
+
+          <!-- Tier 3 -->
+          <div class="editorial-card p-6 flex flex-col justify-between">
+            <div class="space-y-3">
+              <span class="soft-pill bg-[#dcebe2] text-[#1f563b]">Optional Care</span>
+              <h3 class="font-serif-display text-xl font-bold text-[#241728]">
+                Hands-Free Care Plan
+              </h3>
+              <div class="font-serif-display text-2xl font-extrabold text-[#241728]">
+                KES 3,000 <span class="font-sans-clean text-xs font-medium text-[#786d7c]">/ month</span>
+              </div>
+              <p class="text-sm text-[#352b39] leading-relaxed">
+                <strong>Hands-Free Care Plan: KES 3,000 per month, first month free.</strong> Up to 10 price, stock or content changes a month, sent to me by WhatsApp message, voice note or photo, with a 24-hour weekday turnaround, plus a monthly Google profile post, backups and uptime checks. Cancel with 30 days' notice.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-sm text-[#786d7c]">
+          The domain is registered in your name. Before you pay, I tell you what it will cost to renew in year two. The care plan is optional, and you own your site and content either way.
+        </p>
+
+        <!-- What it is worth -->
+        <div class="pt-6 max-w-3xl space-y-4">
+          <h2 class="font-serif-display text-2xl font-bold text-[#241728]">
+            What it is worth
+          </h2>
+          <p>
+            KES 25,000 is about KES 70 a day over a year, or KES 2,083 a month.
+          </p>
+          <p>
+            Now compare that to what the problem already costs you. What do you spend on data bundles answering the same questions? On airtime calling buyers back? On the hours you can't get back? On the stock you discount because a buyer vanished after wasting a week of your time?
+          </p>
+          <p>
+            The system doesn't cost you money. It stops you from bleeding it. Run the number for your own business before you decide.
+          </p>
+          <p class="font-semibold text-[#241728]">
+            Want to see your preview before you decide? Email me on <a href="mailto:hello@campaignarchitect.qzz.io?subject=Free%20Preview%20Request%20%E2%80%94%20The%20Lead%20Filter%20System" class="underline text-[#256847] hover:text-[#1a4a32]">hello@campaignarchitect.qzz.io</a>.
+          </p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ======================================================================
+         9. STICKY 2-COLUMN FAQ ("Questions you may be asking")
+         ====================================================================== -->
+    <section class="max-w-5xl mx-auto px-5 sm:px-8 py-14 border-t border-[#eae3d8] reveal-block">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <!-- Sticky Left Header (4 Cols) -->
+        <div class="lg:col-span-4 lg:sticky lg:top-24 h-fit space-y-3">
+          <span class="soft-pill bg-[#f2ecf7] text-[#4b325c]">FAQ</span>
+          <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-[#241728] leading-tight">
+            Questions you may be asking
+          </h2>
+          <p class="text-sm text-[#786d7c]">
+            Straight answers with no hype or hidden conditions.
+          </p>
+        </div>
+
+        <!-- Right Questions List (8 Cols) -->
+        <div class="lg:col-span-8 space-y-4">
+          <div class="editorial-card p-5 sm:p-6">
+            <h3 class="font-serif-display text-lg font-bold text-[#241728] mb-1.5">
+              Is this just a website?
+            </h3>
+            <p class="text-sm sm:text-[15.5px] text-[#473c4b]">
+              No. The website is one part. The rest is the WhatsApp setup, the Google profile and the payment checklist.
+            </p>
+          </div>
+
+          <div class="editorial-card p-5 sm:p-6">
+            <h3 class="font-serif-display text-lg font-bold text-[#241728] mb-1.5">
+              Can I talk to someone who has used this?
+            </h3>
+            <p class="text-sm sm:text-[15.5px] text-[#473c4b]">
+              Not yet. This is new, and I won't invent a testimonial. That is exactly why you see the preview first and pay in halves. You get to judge the work with your own eyes before you commit.
+            </p>
+          </div>
+
+          <div class="editorial-card p-5 sm:p-6">
+            <h3 class="font-serif-display text-lg font-bold text-[#241728] mb-1.5">
+              I don't have time to write anything.
+            </h3>
+            <p class="text-sm sm:text-[15.5px] text-[#473c4b]">
+              You don't have to. Send photos and prices, or let me take them from what you already have.
+            </p>
+          </div>
+
+          <div class="editorial-card p-5 sm:p-6">
+            <h3 class="font-serif-display text-lg font-bold text-[#241728] mb-1.5">
+              Can you stop fake M-Pesa screenshots?
+            </h3>
+            <p class="text-sm sm:text-[15.5px] text-[#473c4b]">
+              Nobody can stop someone from trying. The checklist gives you a routine so the fake ones fail.
+            </p>
+          </div>
+
+          <div class="editorial-card p-5 sm:p-6">
+            <h3 class="font-serif-display text-lg font-bold text-[#241728] mb-1.5">
+              Does this work with Jiji?
+            </h3>
+            <p class="text-sm sm:text-[15.5px] text-[#473c4b]">
+              It works alongside your Jiji listings. It is not affiliated with Jiji. I never need your Jiji password, and you should never share it with anyone.
+            </p>
+          </div>
+
+          <div class="editorial-card p-5 sm:p-6">
+            <h3 class="font-serif-display text-lg font-bold text-[#241728] mb-1.5">
+              Can buyers pay on the website?
+            </h3>
+            <p class="text-sm sm:text-[15.5px] text-[#473c4b]">
+              No. The page shows your till or paybill number. Payment happens on M-Pesa, as it does now.
+            </p>
+          </div>
+
+          <div class="editorial-card p-5 sm:p-6">
+            <h3 class="font-serif-display text-lg font-bold text-[#241728] mb-1.5">
+              What about my customers' data?
+            </h3>
+            <p class="text-sm sm:text-[15.5px] text-[#473c4b]">
+              The website does not collect customer details. Enquiries go to your WhatsApp, and you remain responsible for the data of your own customers. I include a short privacy page. I am not a lawyer, so check what the Data Protection Act requires of your business.
+            </p>
+          </div>
+
+          <div class="editorial-card p-5 sm:p-6">
+            <h3 class="font-serif-display text-lg font-bold text-[#241728] mb-1.5">
+              What if the care plan isn't for me?
+            </h3>
+            <p class="text-sm sm:text-[15.5px] text-[#473c4b]">
+              Cancel with 30 days' notice. Your site stays yours.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         10. TWO PATHS COMPARISON
+         ====================================================================== -->
+    <section class="max-w-5xl mx-auto px-5 sm:px-8 py-14 border-t border-[#eae3d8] reveal-block">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-[#241728]">
+          Two paths
+        </h2>
+      </div>
+
+      <div class="editorial-card overflow-hidden">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-[#eae3d8]">
+              <th class="p-4 sm:p-6 font-serif-display text-base sm:text-lg font-bold text-[#786d7c] bg-[#faf7f2] w-1/2 border-r border-[#eae3d8]">
+                Path 1 — Stay as you are
+              </th>
+              <th class="p-4 sm:p-6 font-serif-display text-base sm:text-lg font-bold text-[#1f563b] bg-[#dcebe2]/50 w-1/2">
+                Path 2 — Install the system
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#eae3d8] text-sm sm:text-[15.5px]">
+            <tr>
+              <td class="p-4 sm:px-6 text-[#5d5162] border-r border-[#eae3d8]">9 pm: 47 unread messages</td>
+              <td class="p-4 sm:px-6 font-medium text-[#241728] bg-[#f7fcf9]">9 pm: 7 messages</td>
+            </tr>
+            <tr>
+              <td class="p-4 sm:px-6 text-[#5d5162] border-r border-[#eae3d8]">"Is this available?" ×12</td>
+              <td class="p-4 sm:px-6 font-medium text-[#241728] bg-[#f7fcf9]">Each names the item, the area, the budget</td>
+            </tr>
+            <tr>
+              <td class="p-4 sm:px-6 text-[#5d5162] border-r border-[#eae3d8]">A fake M-Pesa screenshot</td>
+              <td class="p-4 sm:px-6 font-medium text-[#241728] bg-[#f7fcf9]">Payment confirmed in your own account</td>
+            </tr>
+            <tr>
+              <td class="p-4 sm:px-6 text-[#5d5162] border-r border-[#eae3d8]">A serious buyer quietly moves on</td>
+              <td class="p-4 sm:px-6 font-medium text-[#241728] bg-[#f7fcf9]">A serious buyer sees a real business</td>
+            </tr>
+            <tr>
+              <td class="p-4 sm:px-6 text-[#5d5162] border-r border-[#eae3d8]">Done at 11 pm, nothing closed</td>
+              <td class="p-4 sm:px-6 font-semibold text-[#1f563b] bg-[#f7fcf9]">Done by 9:15, two real conversations</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="max-w-2xl mx-auto mt-8 space-y-4 text-center text-[16.5px] text-[#352b39]">
+        <p>
+          Picture an evening after that: the same phone at 9 pm, seven messages, each naming the item, the area and the budget. Two are serious. You answer each with one tap, check the payment in your own M-Pesa before anything leaves your hands, and you are done by 9:15.
+        </p>
+        <p class="text-sm text-[#786d7c]">
+          Some buyers will still waste your time. Fewer of them will reach you.
+        </p>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         11. CLOSING CALL TO ACTION & FOOTER (Soft Pastel Accents)
+         ====================================================================== -->
+    <section class="max-w-4xl mx-auto px-5 sm:px-8 pt-10 pb-20 reveal-block">
+      <div class="relative rounded-3xl bg-white border border-[#eae3d8] p-8 sm:p-14 text-center overflow-hidden shadow-sm">
+        <!-- Soft Corner Pastel Shapes -->
+        <div class="absolute -top-12 -left-12 w-44 h-44 bg-[#e8dff3]/70 organic-blob pointer-events-none" aria-hidden="true"></div>
+        <div class="absolute -bottom-14 -right-10 w-52 h-52 bg-[#f5dfd0]/70 organic-blob-alt pointer-events-none" aria-hidden="true"></div>
+
+        <div class="relative z-10 max-w-2xl mx-auto space-y-5">
+          <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-[#241728]">
+            How to start
+          </h2>
+
+          <p class="text-base sm:text-lg text-[#352b39]">
+            Email me on <a href="mailto:hello@campaignarchitect.qzz.io?subject=Free%20Preview%20Request%20%E2%80%94%20The%20Lead%20Filter%20System" class="font-bold underline text-[#256847] hover:text-[#1a4a32]">hello@campaignarchitect.qzz.io</a> with your business name, what you sell, and a link to your listings. I will send your preview.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+            <a
+              href="mailto:hello@campaignarchitect.qzz.io?subject=Free%20Preview%20Request%20%E2%80%94%20The%20Lead%20Filter%20System&body=Hi%20Odhiambo%2C%20I'd%20like%20to%20see%20a%20free%20preview%20of%20The%20Lead%20Filter%20System.%0A%0ABusiness%20Name%3A%20%0AWhat%20I%20Sell%3A%20%0ALink%20to%20Listings%3A%20"
+              class="btn-plum px-7 py-3.5 w-full sm:w-auto inline-block"
+            >
+              Email Me for Your Preview
+            </a>
+            <button
+              type="button"
+              onclick="copyPreFilledTemplate()"
+              class="btn-outline-soft px-6 py-3.5 w-full sm:w-auto"
+            >
+              Copy Email Template
+            </button>
+          </div>
+
+          <div id="copy-feedback" class="hidden text-xs font-semibold text-[#256847]">
+            ✓ Email template copied to clipboard. Send it to hello@campaignarchitect.qzz.io along with your business name and listing link.
+          </div>
+
+          <div class="pt-6 border-t border-[#e2d9cb] text-left space-y-3 text-sm sm:text-[15.5px] text-[#352b39]">
+            <p>
+              <strong>P.S.</strong> The first five clients get a preview before paying and a two-halves payment. If it is not live within 7 days of me receiving your photos and prices, you get your deposit back.
+            </p>
+            <p>
+              <strong>P.P.S.</strong> The only thing you have to lose is another evening answering the same questions.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="mt-12 pt-6 border-t border-[#eae3d8] text-center text-xs sm:text-sm text-[#786d7c] space-y-1">
+        <p>
+          Odhiambo Isaya, Campaign Architect, Jamia Mall, 3rd Floor, Ngong Rd, Nairobi , Kenya. Not affiliated with Jiji.
+        </p>
+        <p>
+          Direct enquiries: <a href="mailto:hello@campaignarchitect.qzz.io" class="underline hover:text-[#241728]">hello@campaignarchitect.qzz.io</a>
+        </p>
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    /* ========================================================================
+       READING PROGRESS BAR & SCROLL-REVEAL OBSERVER
+       ======================================================================== */
+    function updateReadingProgress() {
+      const progressBar = document.getElementById('reading-progress');
+      if (!progressBar) return;
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      progressBar.style.width = scrolled + '%';
+    }
+
+    function initScrollReveal() {
+      const blocks = document.querySelectorAll('.reveal-block');
+      if (!('IntersectionObserver' in window)) {
+        blocks.forEach(function (el) {
+          el.classList.add('is-visible');
+        });
+        return;
+      }
+      document.documentElement.classList.add('js-reveal-ready');
+      const observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
             }
-        })();
-    </script>
+          });
+        },
+        { threshold: 0.05, rootMargin: '0px 0px -10px 0px' }
+      );
+      blocks.forEach(function (block) {
+        observer.observe(block);
+      });
+    }
 
+    /* ========================================================================
+       COST WORKSHEET CALCULATOR
+       ======================================================================== */
+    function formatKES(amount) {
+      return 'KES ' + Math.round(amount).toLocaleString('en-KE');
+    }
+
+    function updateLedger() {
+      const hoursEl = document.getElementById('hours-input');
+      const rateEl = document.getElementById('rate-input');
+      const scamEl = document.getElementById('scam-input');
+      if (!hoursEl || !rateEl || !scamEl) return;
+
+      const hours = Number(hoursEl.value);
+      const rate = Number(rateEl.value);
+      const scamYearly = Number(scamEl.value);
+
+      const monthlyTimeCost = hours * 4 * rate;
+      const monthlyScamCost = scamYearly / 12;
+      const totalMonthly = monthlyTimeCost + monthlyScamCost;
+
+      document.getElementById('hours-display').textContent = hours + (hours === 1 ? ' hr / wk' : ' hrs / wk');
+      document.getElementById('rate-display').textContent = formatKES(rate);
+      document.getElementById('scam-display').textContent = formatKES(scamYearly);
+
+      document.getElementById('time-cost-out').textContent = formatKES(monthlyTimeCost) + ' / mo';
+      document.getElementById('scam-cost-out').textContent = formatKES(monthlyScamCost) + ' / mo';
+      document.getElementById('total-cost-out').textContent = formatKES(totalMonthly) + ' / mo';
+    }
+
+    /* ========================================================================
+       EMAIL TEMPLATE CLIPBOARD HELPER
+       ======================================================================== */
+    const TARGET_EMAIL = 'hello@campaignarchitect.qzz.io';
+
+    function copyTextFallback(text) {
+      const tempArea = document.createElement('textarea');
+      tempArea.value = text;
+      tempArea.setAttribute('readonly', '');
+      tempArea.style.position = 'fixed';
+      tempArea.style.left = '-9999px';
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+      } catch (err) {
+        // Ignore copy error if restricted
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    function copyPreFilledTemplate() {
+      const template =
+        'To: ' + TARGET_EMAIL + '\n' +
+        'Subject: Free Preview Request — The Lead Filter System\n\n' +
+        "Hi Odhiambo, I'd like to see a free preview of The Lead Filter System.\n" +
+        'Business Name: [Your Business Name]\n' +
+        'What I Sell: [Your Products/Items]\n' +
+        'Link to Listings: [Jiji / Instagram / Catalog Link]';
+      copyTextFallback(template);
+      const feedback = document.getElementById('copy-feedback');
+      if (feedback) {
+        feedback.textContent =
+          '✓ Email template copied to clipboard. Send it to hello@campaignarchitect.qzz.io along with your business name and listing link.';
+        feedback.classList.remove('hidden');
+        setTimeout(function () {
+          feedback.classList.add('hidden');
+        }, 5000);
+      }
+    }
+
+    window.addEventListener('scroll', updateReadingProgress, { passive: true });
+    window.addEventListener('load', function () {
+      updateReadingProgress();
+      initScrollReveal();
+      updateLedger();
+    });
+  </script>
 </body>
 </html>
